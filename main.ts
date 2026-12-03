@@ -24,8 +24,8 @@ sp();if(s[p]==='('){p++;const a=[];sp();if(s[p]!==')')while(1){a.push(ex(0));sp(
 return{k:'w',v:w}}
 return ex(0)}
 function U(v){if(v.t!=='s')return v.t==='n'?v.v:v.t==='b'?v.v|0:0;
-const m=/^([+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?)(%?)$/i.exec(v.v.trim());
-if(!m)throw V;let x=+m[1];if(m[4])x/=100;return x}
+const m=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/.exec(v.v);
+if(!m)throw V;let x=+m[1];if(m[2])x/=100;return x}
 function Tx(v){if(v.t!=='n')return v.t==='s'?v.v:v.t==='z'?'':v.v?'TRUE':'FALSE';return ''+(+v.v.toPrecision(15))}
 function Ob(v){if(v.t!=='s')return v.t==='b'?v.v:v.t==='n'?v.v!==0:false;const l=v.v.toLowerCase();if(l==='true'||l==='false')return l[0]==='t';throw V}
 function cp(a,b){const nz=(v,o)=>v.t==='z'?({n:N(0),s:S(''),b:B(0)}[o.t]||Z):v;
@@ -84,7 +84,7 @@ if(n==='INDEX'){const[r1,r2,c1,c2]=tb(0);
 const rows=r2-r1+1,cols=c2-c1+1;let ri,ci;
 if(a.length===2){const x=IA(1);if(rows===1&&cols>1){ri=1;ci=x}else{ri=x;ci=1}}
 else{ri=IA(1);ci=IA(2)}
-if(ri<1)throw V;if(ri>rows)throw F;if(ci<1)throw V;if(ci>cols)throw F;
+if(ri<1||ci<1)throw V;if(ri>rows||ci>cols)throw F;
 return C.val(c1+ci-1,r1+ri-1)}
 if(n==='MATCH'){const v=ev(a[0],C);if(v.t==='z')throw A;
 const[r1,r2,c1,c2]=tb(1);
